@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>📖 Ghasany Diary</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+    <style>
+/* =============================================
+     My Diary — styles.css
+     Peran: Seluruh Tampilan & Layout
+   ============================================= */
+
+/* ─── 1. RESET & VARIABEL CSS ─── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream:          #fdf6ec;
+    --warm-white:     #ffffff;
+    --sidebar-bg:     #3b2f4a;
+    --sidebar-accent: #7c5cbf;
+    --accent-pink:    #e8758a;
+    --accent-gold:    #f0b942;
+    --text-dark:      #2c2c3a;
+    --text-mid:       #6b6b7e;
+    --text-light:     #a3a3b5;
+    --card-shadow:    0 4px 24px rgba(59, 47, 74, 0.10);
+    --card-hover:     0 8px 32px rgba(59, 47, 74, 0.18);
+    --input-border:   #e0d8ef;
+    --input-focus:    #c4a8e8;
+    --radius:         16px;
+    --radius-sm:      10px;
+    --radius-lg:      24px;
+    --font-heading:   'Playfair Display', serif;
+    --font-body:      'Nunito', sans-serif;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font-body);
+    background-color: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* ─── 2. LAYOUT UTAMA ─── */
+.page-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--sidebar-bg);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.logo-icon { font-size: 2rem; }
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #fff 0%, #d4c2f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    border-radius: var(--radius-sm);
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.25s, color 0.25s, transform 0.2s;
+    cursor: pointer;
+}
+
+.nav-item:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--sidebar-accent), #9b7fd4);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(124, 92, 191, 0.4);
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.total-entries {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+}
+
+.total-entries strong { color: var(--accent-gold); }
+
+.main-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 40px 36px;
+    min-height: 100vh;
+    position: relative;
+}
+
+.main-content::before,
+.main-content::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.main-content::before {
+    width: 400px;
+    height: 400px;
+    background: var(--sidebar-accent);
+    top: -100px;
+    right: -80px;
+}
+
+.main-content::after {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-pink);
+    bottom: -60px;
+    left: 200px;
+}
+
+/* ─── 3. SECTIONS ─── */
+.section {
+    display: none;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ─── 4. GREETING CARD ─── */
+.greeting-card {
+    background: linear-gradient(135deg, #3b2f4a 0%, #5a4570 50%, #7c5cbf 100%);
+    border-radius: var(--radius-lg);
+    padding: 32px 30px;
+    color: #fff;
+    margin-bottom: 36px;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+    animation: slideDown 0.5s ease;
+}
+
+.greeting-card::before {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    top: -40px;
+    right: -30px;
+}
+
+.greeting-card::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    bottom: -25px;
+    left: 30px;
+}
+
+.greeting-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.greeting-emoji {
+    font-size: 2.8rem;
+    animation: pulse 2s infinite;
+}
+
+.greeting-text h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.greeting-date {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+}
+
+.greeting-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 12px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.quick-mood {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.mood-btn {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 40px;
+    padding: 8px 16px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    backdrop-filter: blur(4px);
+}
+
+.mood-btn:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(255,255,255,0.5);
+    transform: scale(1.1);
+}
+
+.mood-btn.selected {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 14px rgba(240, 185, 66, 0.5);
+}
+
+/* ─── 5. RECENT CARDS ─── */
+.recent-section { margin-top: 10px; }
+
+.recent-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.diary-card {
+    background: var(--warm-white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border-left: 4px solid var(--sidebar-accent);
+    animation: fadeUp 0.4s ease both;
+    cursor: default;
+}
+
+.diary-card:nth-child(1) { animation-delay: 0.05s; }
+.diary-card:nth-child(2) { animation-delay: 0.12s; }
+.diary-card:nth-child(3) { animation-delay: 0.19s; }
+
+.diary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-hover);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-mood { font-size: 1.5rem; }
+
+.card-date {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.card-preview {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-light);
+    grid-column: 1 / -1;
+}
+
+.empty-icon {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.empty-state p { font-size: 1rem; }
+
+/* ─── 6. FORM ─── */
+.diary-form {
+    background: var(--warm-white);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    box-shadow: var(--card-shadow);
+    max-width: 680px;
+}
+
+.form-group { margin-bottom: 24px; }
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+
+.diary-form input[type="text"],
+.diary-form textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--input-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: #faf8fc;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    outline: none;
+}
+
+.diary-form input[type="text"]:focus,
+.diary-form textarea:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 4px rgba(196, 168, 232, 0.25);
+    background: #fff;
+}
+
+.diary-form input[type="text"]::placeholder,
+.diary-form textarea::placeholder { color: var(--text-light); }
+
+.diary-form textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+}
+
+.char-count {
+    display: block;
+    text-align: right;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 6px;
+}
+
+.char-count.limit-warn {
+    color: var(--accent-pink);
+    font-weight: 700;
+}
+
+.mood-selector {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mood-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: #f5f0fb;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: all 0.22s;
+    flex: 1;
+    min-width: 72px;
+}
+
+.mood-option:hover {
+    border-color: var(--input-focus);
+    background: #ebe3f5;
+}
+
+.mood-option.selected {
+    border-color: var(--sidebar-accent);
+    background: linear-gradient(135deg, #ece4ff, #ddd2f5);
+    box-shadow: 0 3px 12px rgba(124, 92, 191, 0.25);
+}
+
+.mood-emoji { font-size: 1.6rem; }
+
+.mood-label {
+    font-size: 0.72rem;
+    color: var(--text-mid);
+    font-weight: 700;
+}
+
+.mood-option.selected .mood-label { color: var(--sidebar-accent); }
+
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--sidebar-accent), #9b7fd4);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 40px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(124, 92, 191, 0.35);
+    margin-top: 8px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(124, 92, 191, 0.45);
+}
+
+.btn-submit:active { transform: translateY(0); }
+
+/* ─── 7. ALL ENTRIES ─── */
+.entries-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.entries-header .section-title { margin-bottom: 0; }
+
+.search-input {
+    padding: 10px 18px;
+    border: 2px solid var(--input-border);
+    border-radius: 40px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--warm-white);
+    width: 240px;
+    transition: border-color 0.25s, box-shadow 0.25s, width 0.3s;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 4px rgba(196, 168, 232, 0.25);
+    width: 280px;
+}
+
+.entry-item {
+    display: flex;
+    align-items: flex-start;
+    background: var(--warm-white);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.22s, box-shadow 0.22s;
+    animation: fadeUp 0.35s ease both;
+    gap: 16px;
+}
+
+.entry-item:hover {
+    transform: translateX(6px);
+    box-shadow: var(--card-hover);
+}
+
+.entry-item.hidden { display: none; }
+
+.entry-left { flex-shrink: 0; }
+
+.entry-mood {
+    font-size: 2rem;
+    display: block;
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    text-align: center;
+    background: #f3eefb;
+    border-radius: 50%;
+}
+
+.entry-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.entry-meta {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.entry-date {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+.entry-time {
+    font-size: 0.78rem;
+    color: var(--text-light);
+}
+
+.entry-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.entry-content-preview {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.entry-actions { flex-shrink: 0; }
+
+.btn-delete {
+    background: #fff0f2;
+    border: 2px solid #ffd8dc;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    line-height: 1;
+}
+
+.btn-delete:hover {
+    background: #ffe0e3;
+    border-color: var(--accent-pink);
+    transform: scale(1.1);
+}
+
+/* ─── 8. MODAL ─── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(59, 47, 74, 0.45);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 48px 40px 36px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(59, 47, 74, 0.25);
+    transform: scale(0.88);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 340px;
+    width: 90%;
+}
+
+.modal-overlay.show .modal-box { transform: scale(1); }
+
+.modal-emoji {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 14px;
+    animation: bounce 0.5s ease;
+}
+
+.modal-text {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    margin-bottom: 22px;
+    font-weight: 600;
+}
+
+.btn-modal-close {
+    background: linear-gradient(135deg, var(--sidebar-accent), #9b7fd4);
+    color: #fff;
+    border: none;
+    padding: 10px 36px;
+    border-radius: 40px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-modal-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(124, 92, 191, 0.4);
+}
+
+/* ─── 9. ANIMASI ─── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+}
+
+@keyframes bounce {
+    0%   { transform: scale(0.5); opacity: 0; }
+    60%  { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ─── 10. RESPONSIF ─── */
+@media (max-width: 900px) {
+    .sidebar { transform: translateX(-260px); }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; padding: 24px 18px; }
+    .hamburger { display: flex !important; }
+}
+
+@media (max-width: 600px) {
+    .diary-form { padding: 24px 18px; }
+    .recent-cards { grid-template-columns: 1fr; }
+    .entries-header { flex-direction: column; align-items: flex-start; }
+    .search-input { width: 100%; }
+    .search-input:focus { width: 100%; }
+    .mood-selector { gap: 6px; }
+    .mood-option { min-width: 58px; padding: 8px 6px; }
+}
+
+.hamburger {
+    display: none;
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 200;
+    background: var(--sidebar-bg);
+    border: none;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.hamburger span {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    background: #fff;
+    border-radius: 2px;
+    position: relative;
+    transition: background 0.3s;
+}
+
+.hamburger span::before,
+.hamburger span::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 2.5px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s;
+}
+
+.hamburger span::before { top: -7px; }
+.hamburger span::after  { top: 7px; }
+
+.hamburger.active span { background: transparent; }
+.hamburger.active span::before { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span::after  { transform: rotate(-45deg) translate(5px, -5px); }
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 90;
+}
+
+.sidebar-overlay.show { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">📖</span>
+            <h1 class="logo-text">Ghasany Diary</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="home">
+                <span class="nav-icon">🏠</span> Beranda
+            </a>
+            <a href="#" class="nav-item" data-section="add">
+                <span class="nav-icon">✏️</span> Tulis Baru
+            </a>
+            <a href="#" class="nav-item" data-section="entries">
+                <span class="nav-icon">📝</span> Semua Catatan
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <p class="total-entries">
+                Total Catatan: <strong id="totalCount">0</strong>
+            </p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- SECTION: HOME -->
+        <section id="section-home" class="section active">
+            <div class="greeting-card">
+                <div class="greeting-top">
+                    <span class="greeting-emoji" id="greetEmoji">🌅</span>
+                    <div class="greeting-text">
+                        <h2 id="greetText">Selamat Pagi</h2>
+                        <p class="greeting-date" id="greetDate"></p>
+                    </div>
+                </div>
+                <p class="greeting-sub">Bagaimana perasaan Anda hari ini?</p>
+                <div class="quick-mood" id="quickMood"></div>
+            </div>
+
+            <div class="recent-section">
+                <h3 class="section-title">📌 Catatan Terbaru</h3>
+                <div class="recent-cards" id="recentCards"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: ADD NEW ENTRY -->
+        <section id="section-add" class="section">
+            <h3 class="section-title">✨ Tulis Catatan Baru</h3>
+            <form class="diary-form" id="diaryForm">
+                <div class="form-group">
+                    <label>Mood Hari Ini</label>
+                    <div class="mood-selector" id="moodSelector"></div>
+                    <input type="hidden" id="selectedMood" value="😊"/>
+                </div>
+                <div class="form-group">
+                    <label for="entryTitle">Judul</label>
+                    <input type="text" id="entryTitle" placeholder="Apa yang ingin Anda ceritakan?" required/>
+                </div>
+                <div class="form-group">
+                    <label for="entryContent">Cerita Anda</label>
+                    <textarea id="entryContent" placeholder="Tulis pikiran, perasaan, atau pengalaman Anda hari ini..." rows="6" required></textarea>
+                    <span class="char-count" id="charCount">0 / 1000 karakter</span>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span>💾</span> Simpan Catatan
+                </button>
+            </form>
+        </section>
+
+        <!-- SECTION: ALL ENTRIES -->
+        <section id="section-entries" class="section">
+            <div class="entries-header">
+                <h3 class="section-title">📚 Semua Catatan</h3>
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Cari catatan..."/>
+            </div>
+            <div class="entries-list" id="entriesList"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL: Konfirmasi Mood -->
+<div class="modal-overlay" id="moodModal">
+    <div class="modal-box">
+        <span class="modal-emoji" id="modalEmoji">😊</span>
+        <p class="modal-text">Mood Anda hari ini diset!</p>
+        <button class="btn-modal-close" id="modalClose">Oke!</button>
+    </div>
+</div>
+
+<script>
+/* =============================================
+     My Diary — script.js (versi HTML standalone)
+     Data disimpan di localStorage browser.
+   ============================================= */
+
+// ─── DATA & STORAGE ─── //
+const STORAGE_KEY = 'ghasany_diary_entries';
+const MAX_CHAR    = 1000;
+
+const moodOptions = [
+    { value: '😊', label: 'Bahagia' },
+    { value: '😢', label: 'Sedih'   },
+    { value: '😤', label: 'Marah'   },
+    { value: '😌', label: 'Tenang'  },
+    { value: '🤩', label: 'Excited' },
+    { value: '😶', label: 'Biasa'   },
+    { value: '🥰', label: 'Cinta'   },
+    { value: '😰', label: 'Khawatir'},
+];
+
+// Data awal dari entries.json (ditampilkan jika localStorage kosong)
+const seedData = [
+    {
+        id: 1770192211,
+        title: "Rabu 04 Feb 2026",
+        content: "Hari ini belajar Desain, Matematika, Pemograman, Hari ini Pembelajaran paling sulit yaitu Matematika, aku rasa matematika sangat susah, pembelajaran paling mudah desain grafis karena hanya menggambar yang kita suka",
+        mood: "😊",
+        date: "2026-02-04",
+        time: "09:03",
+        created: "Wednesday, February 4, 2026"
+    }
+];
+
+function readEntries() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+    } catch(e) { return null; }
+}
+
+function saveEntries(entries) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+}
+
+// Inisialisasi: isi seed data jika localStorage kosong
+let entries = readEntries();
+if (entries === null) {
+    entries = seedData;
+    saveEntries(entries);
+}
+
+// ─── HELPERS ─── //
+function formatDate(dateObj) {
+    const days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return `${days[dateObj.getDay()]}, ${months[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
+}
+
+function formatTime(dateObj) {
+    return String(dateObj.getHours()).padStart(2,'0') + ':' + String(dateObj.getMinutes()).padStart(2,'0');
+}
+
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+// ─── GREETING (menggantikan logika PHP) ─── //
+function updateGreeting() {
+    const now  = new Date();
+    const hour = now.getHours();
+    const greetEmojiEl = document.getElementById('greetEmoji');
+    const greetTextEl  = document.getElementById('greetText');
+    const greetDateEl  = document.getElementById('greetDate');
+
+    if (hour < 12) {
+        greetEmojiEl.textContent = '🌅';
+        greetTextEl.textContent  = 'Selamat Pagi';
+    } else if (hour < 17) {
+        greetEmojiEl.textContent = '☀️';
+        greetTextEl.textContent  = 'Selamat Siang';
+    } else {
+        greetEmojiEl.textContent = '🌙';
+        greetTextEl.textContent  = 'Selamat Malam';
+    }
+
+    greetDateEl.textContent = formatDate(now) + ' — ' + formatTime(now);
+}
+
+// ─── RENDER QUICK MOOD (Home) ─── //
+function renderQuickMood() {
+    const container = document.getElementById('quickMood');
+    container.innerHTML = '';
+    moodOptions.forEach(function(m) {
+        const btn = document.createElement('button');
+        btn.className = 'mood-btn';
+        btn.setAttribute('data-mood', m.value);
+        btn.setAttribute('title', m.label);
+        btn.textContent = m.value;
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.quick-mood .mood-btn').forEach(function(b) { b.classList.remove('selected'); });
+            btn.classList.add('selected');
+            openMoodModal(m.value);
+        });
+        container.appendChild(btn);
+    });
+}
+
+// ─── RENDER MOOD SELECTOR (Form) ─── //
+function renderMoodSelector() {
+    const container = document.getElementById('moodSelector');
+    container.innerHTML = '';
+    moodOptions.forEach(function(m, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mood-option' + (idx === 0 ? ' selected' : '');
+        btn.setAttribute('data-mood', m.value);
+        btn.innerHTML = `<span class="mood-emoji">${m.value}</span><span class="mood-label">${m.label}</span>`;
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.mood-option').forEach(function(o) { o.classList.remove('selected'); });
+            btn.classList.add('selected');
+            document.getElementById('selectedMood').value = m.value;
+        });
+        container.appendChild(btn);
+    });
+}
+
+// ─── RENDER RECENT CARDS (Home) ─── //
+function renderRecentCards() {
+    const container = document.getElementById('recentCards');
+    container.innerHTML = '';
+    const recent = entries.slice(0, 3);
+
+    if (recent.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <span class="empty-icon">🌸</span>
+                <p>Belum ada catatan. Mulailah menulis hari ini!</p>
+            </div>`;
+        return;
+    }
+
+    recent.forEach(function(entry) {
+        const preview = entry.content.length > 100
+            ? entry.content.substring(0, 100) + '...'
+            : entry.content;
+        const card = document.createElement('div');
+        card.className = 'diary-card';
+        card.innerHTML = `
+            <div class="card-header">
+                <span class="card-mood">${entry.mood}</span>
+                <span class="card-date">${escapeHtml(entry.created)}</span>
+            </div>
+            <h4 class="card-title">${escapeHtml(entry.title)}</h4>
+            <p class="card-preview">${escapeHtml(preview)}</p>`;
+        container.appendChild(card);
+    });
+}
+
+// ─── RENDER ALL ENTRIES ─── //
+function renderEntriesList() {
+    const container = document.getElementById('entriesList');
+    container.innerHTML = '';
+
+    if (entries.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <span class="empty-icon">📭</span>
+                <p>Tidak ada catatan yang ditemukan.</p>
+            </div>`;
+        return;
+    }
+
+    entries.forEach(function(entry) {
+        const item = document.createElement('div');
+        item.className = 'entry-item';
+        item.setAttribute('data-id', entry.id);
+        item.setAttribute('data-title', entry.title.toLowerCase());
+        item.setAttribute('data-content', entry.content.toLowerCase());
+        item.innerHTML = `
+            <div class="entry-left">
+                <span class="entry-mood">${entry.mood}</span>
+            </div>
+            <div class="entry-body">
+                <div class="entry-meta">
+                    <span class="entry-date">${escapeHtml(entry.created)}</span>
+                    <span class="entry-time">${escapeHtml(entry.time)}</span>
+                </div>
+                <h4 class="entry-title">${escapeHtml(entry.title)}</h4>
+                <p class="entry-content-preview">${escapeHtml(entry.content)}</p>
+            </div>
+            <div class="entry-actions">
+                <button class="btn-delete" data-id="${entry.id}">🗑️</button>
+            </div>`;
+        container.appendChild(item);
+    });
+
+    // Pasang event hapus
+    container.querySelectorAll('.btn-delete').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var id = parseInt(this.getAttribute('data-id'));
+            deleteEntry(id);
+        });
+    });
+}
+
+// ─── UPDATE TOTAL COUNT ─── //
+function updateTotal() {
+    document.getElementById('totalCount').textContent = entries.length;
+}
+
+// ─── RENDER SEMUA ─── //
+function renderAll() {
+    renderRecentCards();
+    renderEntriesList();
+    updateTotal();
+}
+
+// ─── HAPUS ENTRY ─── //
+function deleteEntry(id) {
+    if (!window.confirm('Yakin ingin menghapus catatan ini? Tindakan ini tidak dapat dibatalkan.')) return;
+    entries = entries.filter(function(e) { return e.id !== id; });
+    saveEntries(entries);
+    renderAll();
+}
+
+// ─── NAVIGASI ANTAR SECTION ─── //
+document.querySelectorAll('.nav-item').forEach(function(navItem) {
+    navItem.addEventListener('click', function(event) {
+        event.preventDefault();
+        document.querySelectorAll('.nav-item').forEach(function(i) { i.classList.remove('active'); });
+        document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+        this.classList.add('active');
+        var target = this.getAttribute('data-section');
+        var targetSection = document.getElementById('section-' + target);
+        if (targetSection) {
+            setTimeout(function() { targetSection.classList.add('active'); }, 50);
+        }
+        closeSidebar();
+    });
+});
+
+// ─── MODAL MOOD ─── //
+var moodModal  = document.getElementById('moodModal');
+var modalEmoji = document.getElementById('modalEmoji');
+
+function openMoodModal(emoji) {
+    modalEmoji.textContent = emoji;
+    moodModal.classList.add('show');
+}
+
+document.getElementById('modalClose').addEventListener('click', function() {
+    moodModal.classList.remove('show');
+});
+
+moodModal.addEventListener('click', function(e) {
+    if (e.target === moodModal) moodModal.classList.remove('show');
+});
+
+// ─── CHARACTER COUNT ─── //
+var textarea   = document.getElementById('entryContent');
+var charCountEl = document.getElementById('charCount');
+
+textarea.addEventListener('input', function() {
+    var len = this.value.length;
+    charCountEl.textContent = len + ' / ' + MAX_CHAR + ' karakter';
+    if (len >= MAX_CHAR * 0.8) {
+        charCountEl.classList.add('limit-warn');
+    } else {
+        charCountEl.classList.remove('limit-warn');
+    }
+    if (len > MAX_CHAR) {
+        this.value = this.value.substring(0, MAX_CHAR);
+        charCountEl.textContent = MAX_CHAR + ' / ' + MAX_CHAR + ' karakter';
+    }
+});
+
+// ─── PENCARIAN ─── //
+document.getElementById('searchInput').addEventListener('input', function() {
+    var query = this.value.toLowerCase().trim();
+    document.querySelectorAll('.entry-item').forEach(function(item) {
+        var title   = item.getAttribute('data-title') || '';
+        var content = item.getAttribute('data-content') || '';
+        if (title.includes(query) || content.includes(query)) {
+            item.classList.remove('hidden');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
+});
+
+// ─── FORM SUBMIT (menggantikan POST PHP) ─── //
+document.getElementById('diaryForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    var titleEl   = document.getElementById('entryTitle');
+    var contentEl = document.getElementById('entryContent');
+    var moodVal   = document.getElementById('selectedMood').value;
+
+    if (!titleEl.value.trim()) {
+        titleEl.focus();
+        titleEl.style.borderColor = '#e8758a';
+        setTimeout(function() { titleEl.style.borderColor = ''; }, 1500);
+        return;
+    }
+    if (!contentEl.value.trim()) {
+        contentEl.focus();
+        contentEl.style.borderColor = '#e8758a';
+        setTimeout(function() { contentEl.style.borderColor = ''; }, 1500);
+        return;
+    }
+
+    var now = new Date();
+    var newEntry = {
+        id:      Date.now(),
+        title:   titleEl.value.trim(),
+        content: contentEl.value.trim(),
+        mood:    moodVal,
+        date:    now.toISOString().split('T')[0],
+        time:    formatTime(now),
+        created: formatDate(now),
+    };
+
+    entries.unshift(newEntry);
+    saveEntries(entries);
+    renderAll();
+
+    // Reset form
+    titleEl.value   = '';
+    contentEl.value = '';
+    charCountEl.textContent = '0 / ' + MAX_CHAR + ' karakter';
+    charCountEl.classList.remove('limit-warn');
+    document.querySelectorAll('.mood-option').forEach(function(o, i) {
+        o.classList.toggle('selected', i === 0);
+    });
+    document.getElementById('selectedMood').value = '😊';
+
+    // Navigasi ke halaman semua catatan
+    document.querySelectorAll('.nav-item').forEach(function(i) { i.classList.remove('active'); });
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+    document.querySelector('[data-section="entries"]').classList.add('active');
+    setTimeout(function() { document.getElementById('section-entries').classList.add('active'); }, 50);
+});
+
+// ─── SIDEBAR MOBILE ─── //
+(function initMobileSidebar() {
+    var sidebar  = document.querySelector('.sidebar');
+
+    var hamburger = document.createElement('button');
+    hamburger.className = 'hamburger';
+    hamburger.setAttribute('aria-label', 'Buka Menu');
+    hamburger.innerHTML = '<span></span>';
+    document.body.appendChild(hamburger);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'sidebar-overlay';
+    document.body.appendChild(overlay);
+
+    hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('show');
+    });
+
+    overlay.addEventListener('click', function() { closeSidebar(); });
+})();
+
+function closeSidebar() {
+    var sidebar   = document.querySelector('.sidebar');
+    var hamburger = document.querySelector('.hamburger');
+    var overlay   = document.querySelector('.sidebar-overlay');
+    if (sidebar)   sidebar.classList.remove('open');
+    if (hamburger) hamburger.classList.remove('active');
+    if (overlay)   overlay.classList.remove('show');
+}
+
+// ─── INISIALISASI ─── //
+document.addEventListener('DOMContentLoaded', function() {
+    updateGreeting();
+    renderQuickMood();
+    renderMoodSelector();
+    renderAll();
+
+    // Update waktu setiap menit
+    setInterval(updateGreeting, 60000);
+
+    console.log('[Ghasany Diary] ✅ Aplikasi berhasil diinisialisasi.');
+});
+</script>
+</body>
+</html>
